@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Job Application Tracker</title>
+
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div>
+        <h1>💼 Job Application Tracker</h1>
+        <p>Track and manage your job applications easily</p>
+      </div>
+
+      <button id="themeBtn">🌙</button>
+    </header>
+
+    <main class="container">
+      <!-- Statistics -->
+
+      <section class="stats">
+        <div class="stat-card">
+          <span>📋</span>
+          <h3 id="totalApplications">0</h3>
+          <p>Total Applications</p>
+        </div>
+
+        <div class="stat-card">
+          <span>⏳</span>
+          <h3 id="pendingApplications">0</h3>
+          <p>Pending</p>
+        </div>
+
+        <div class="stat-card">
+          <span>🎯</span>
+          <h3 id="interviewApplications">0</h3>
+          <p>Interviews</p>
+        </div>
+
+        <div class="stat-card">
+          <span>✅</span>
+          <h3 id="selectedApplications">0</h3>
+          <p>Selected</p>
+        </div>
+      </section>
+
+      <!-- Add Application -->
+
+      <section class="form-card">
+        <h2 id="formTitle">➕ Add Job Application</h2>
+
+        <form id="jobForm">
+          <input type="text" id="company" placeholder="Company Name" required />
+
+          <input type="text" id="jobTitle" placeholder="Job Title" required />
+
+          <input type="date" id="appliedDate" required />
+
+          <select id="status" required>
+            <option value="Applied">Applied</option>
+
+            <option value="Interview">Interview</option>
+
+            <option value="Selected">Selected</option>
+
+            <option value="Rejected">Rejected</option>
+          </select>
+
+          <button type="submit" id="submitBtn">Add Application</button>
+
+          <button
+            type="button"
+            id="cancelBtn"
+            class="cancel-btn"
+            style="display: none"
+          >
+            Cancel
+          </button>
+        </form>
+      </section>
+
+      <!-- Search & Filter -->
+
+      <section class="filters">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="🔎 Search company or job title..."
+        />
+
+        <select id="filterStatus">
+          <option value="All">All Status</option>
+
+          <option value="Applied">Applied</option>
+
+          <option value="Interview">Interview</option>
+
+          <option value="Selected">Selected</option>
+
+          <option value="Rejected">Rejected</option>
+        </select>
+      </section>
+
+      <!-- Applications -->
+
+      <section class="table-card">
+        <div class="table-header">
+          <h2>📋 My Applications</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Job Title</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="applicationsList"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyMessage" class="empty-message">
+          No job applications found.
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
